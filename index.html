@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>З Річницею!</title>
+    
+    <!-- Підключення красивих шрифтів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Базові стилі для мобільних пристроїв --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            color: white;
+            user-select: none;
+        }
+
+        /* --- Контейнер для екранів --- */
+        .app-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Спільні стилі для кожного екрана --- */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+            z-index: 1;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        /* --- Стилі тексту (ОНОВЛЕНО ШРИФТИ) --- */
+        .main-title {
+            font-family: 'Dancing Script', cursive; /* Рукописний красивий шрифт */
+            font-size: 11vw; /* Трохи збільшено для цього шрифту */
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 51, 102, 0.7);
+        }
+
+        .sub-text {
+            font-family: 'Nunito', sans-serif;
+            font-style: italic; /* Текст курсивом */
+            font-size: 5.5vw;
+            line-height: 1.5;
+            max-width: 85%;
+            opacity: 0.95;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (min-width: 768px) {
+            .main-title { font-size: 64px; }
+            .sub-text { font-size: 26px; }
+        }
+
+        /* =========================================
+           ЕКРАН 1: Серце, що пригає
+           ========================================= */
+        #screen1 { background: radial-gradient(circle, #200 0%, #000 100%); }
+
+        .heart-loader {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            animation: heartJump 1s infinite ease-in-out;
+        }
+
+        .heart-loader:before,
+        .heart-loader:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            background: #ff3366;
+            border-radius: 50px 50px 0 0;
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+        }
+
+        .heart-loader:before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart-loader:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes heartJump {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.15) translateY(-20px); }
+        }
+
+        /* =========================================
+           ЕКРАН 2: Феєрверк
+           ========================================= */
+        #screen2 { background-color: #000; }
+        #fw-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        #screen2 .main-title { z-index: 2; }
+
+        /* =========================================
+           ЕКРАН 3: Маленькі серця на фоні
+           ========================================= */
+        #screen3 { background: radial-gradient(circle, #300 0%, #000 100%); }
+
+        .background-hearts {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute; color: rgba(255, 51, 102, 0.6); animation: heartFloat linear infinite; bottom: -50px;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        #screen3 .main-title, #screen3 .sub-text { z-index: 2; }
+
+        /* =========================================
+           ЕКРАН 4: Фінал
+           ========================================= */
+        #screen4 { background-color: #0a0010; }
+
+        .bokeh-bg {
+            position: absolute; width: 100%; height: 100%; z-index: 1; overflow: hidden;
+        }
+
+        .bokeh-bg span {
+            position: absolute; border-radius: 50%; filter: blur(20px); animation: bokeh-animate 15s infinite linear; opacity: 0.3;
+        }
+
+        @keyframes bokeh-animate {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-100px) scale(1.2); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        #screen4 .main-title { z-index: 2; }
+
+        /* Підпис "Чорний кіт" */
+        .signature {
+            position: absolute;
+            bottom: 4vh;
+            right: 5vw;
+            font-family: 'Dancing Script', cursive; /* Красивий рукописний шрифт для підпису */
+            font-size: 7vw;
+            opacity: 0.9;
+            z-index: 3;
+            color: #ffb3c6;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+        @media (min-width: 768px) { .signature { font-size: 32px; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="main-app">
+
+        <!-- Екран 1 -->
+        <div class="screen active" id="screen1">
+            <div class="heart-loader"></div>
+        </div>
+
+        <!-- Екран 2 -->
+        <div class="screen" id="screen2">
+            <canvas id="fw-canvas"></canvas>
+            <h1 class="main-title">❤️ Нарешті цей день настав ❤️</h1>
+        </div>
+
+        <!-- Екран 3 -->
+        <div class="screen" id="screen3">
+            <div class="background-hearts" id="hearts-container"></div>
+            <h1 class="main-title">💖 Вітаю з нашою річницею 💖</h1>
+            <p class="sub-text">Навіть не віриться, що пройшло стільки часу. Ми подолали безліч перешкод разом і в нас попереду ще багато нових можливостей. Я щиро радий, що в той день спитав чи будеш ти моєю дівчиною.</p>
+        </div>
+
+        <!-- Екран 4 -->
+        <div class="screen" id="screen4">
+            <div class="bokeh-bg">
+                <span style="width: 100px; height: 100px; background: #ff3366; top: 20%; left: 10%; animation-delay: 0s;"></span>
+                <span style="width: 150px; height: 150px; background: #6600ff; top: 60%; left: 70%; animation-delay: -2s;"></span>
+                <span style="width: 80px; height: 80px; background: #ffcc00; top: 80%; left: 30%; animation-delay: -5s;"></span>
+                <span style="width: 120px; height: 120px; background: #33ffcc; top: 10%; left: 80%; animation-delay: -8s;"></span>
+            </div>
+            <h1 class="main-title">💕 З річницею, люблю тебе 💕</h1>
+            <div class="signature">Чорний кіт 🐈‍⬛🖤</div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const screens = document.querySelectorAll('.screen');
+            const mainApp = document.getElementById('main-app');
+            let currentScreenIndex = 0;
+
+            function nextScreen() {
+                if (currentScreenIndex < screens.length - 1) {
+                    screens[currentScreenIndex].classList.remove('active');
+                    currentScreenIndex++;
+                    screens[currentScreenIndex].classList.add('active');
+                    
+                    if (currentScreenIndex === 1) startFireworks();
+                    if (currentScreenIndex === 2) startFloatingHearts();
+                }
+            }
+
+            setTimeout(() => {
+                if (currentScreenIndex === 0) {
+                    nextScreen();
+                }
+            }, 10000);
+
+            mainApp.addEventListener('click', handleInteraction);
+            
+            function handleInteraction() {
+                if (currentScreenIndex === 1 || currentScreenIndex === 2) {
+                    nextScreen();
+                }
+            }
+
+            function startFireworks() {
+                const canvas = document.getElementById('fw-canvas');
+                const ctx = canvas.getContext('2d');
+                
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                const particles = [];
+
+                class Particle {
+                    constructor(x, y, color) {
+                        this.x = x;
+                        this.y = y;
+                        this.color = color;
+                        this.angle = Math.random() * Math.PI * 2;
+                        this.speed = Math.random() * 3 + 2;
+                        this.friction = 0.95;
+                        this.gravity = 0.1;
+                        this.alpha = 1;
+                        this.decay = Math.random() * 0.015 + 0.01;
+                    }
+
+                    update() {
+                        this.speed *= this.friction;
+                        this.x += Math.cos(this.angle) * this.speed;
+                        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                        this.alpha -= this.decay;
+                    }
+
+                    draw() {
+                        ctx.save();
+                        ctx.globalAlpha = this.alpha;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                        ctx.fillStyle = this.color;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                function createFirework() {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * (canvas.height * 0.6); 
+                    const colors = ['#ff3366', '#ffcc00', '#33ffcc', '#fff', '#6600ff'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    for (let i = 0; i < 50; i++) {
+                        particles.push(new Particle(x, y, color));
+                    }
+                }
+
+                function animateFW() {
+                    if (currentScreenIndex !== 1) { 
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        return;
+                    } 
+                    
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    particles.forEach((p, index) => {
+                        if (p.alpha > 0) {
+                            p.update();
+                            p.draw();
+                        } else {
+                            particles.splice(index, 1);
+                        }
+                    });
+
+                    if (Math.random() < 0.05) {
+                        createFirework();
+                    }
+
+                    requestAnimationFrame(animateFW);
+                }
+
+                animateFW();
+            }
+
+            function startFloatingHearts() {
+                const container = document.getElementById('hearts-container');
+                const heartSymbols = ['♥', '♡', '❤️', '💕', '💖'];
+                
+                function createHeart() {
+                    if (currentScreenIndex !== 2) return; 
+
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    
+                    heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+                    heart.style.fontSize = Math.random() * 15 + 20 + 'px'; 
+                    
+                    container.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }
+
+                setInterval(createHeart, 300);
+            }
+        });
+    </script>
+</body>
+</html>
